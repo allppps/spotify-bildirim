@@ -1,0 +1,46 @@
+name: Spotify liste kontrolü
+
+on:
+  schedule:
+    # 15 dakikada bir (UTC). GitHub yoğunlukta birkaç dakika gecikebilir.
+    # Depo GİZLİ (private) ise ücretsiz dakika sınırını aşmamak için "*/30 * * * *" yap.
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}   # Actions sekmesinden elle çalıştırmak için
+
+permissions:
+  contents: write         # durum dosyasını depoya geri yazmak için
+
+concurrency:
+  group: spotify-kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Listeleri kontrol et
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PLAYLISTS: ${{ vars.PLAYLISTS }}
+          SKIP_OWN_ADDS: ${{ vars.SKIP_OWN_ADDS }}
+        run: python spotify_notifier.py
+
+      - name: Durumu kaydet
+        run: |
+          if [ -n "$(git status --porcelain state)" ]; then
+            git config user.name "spotify-bildirim-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state
+            git commit -m "Liste durumu güncellendi"
+            git push
+          fi
