@@ -174,12 +174,12 @@ def normalize_item(entry):
 # ntfy
 # --------------------------------------------------------------------------- #
 
-def send_ntfy(server, topic, title, message, click=None, image=None):
+def send_ntfy(server, topic, title, message, click=None, image=None, tags=None):
     payload = {
         "topic": topic,
         "title": title,
         "message": message,
-        "tags": ["musical_note"],
+        "tags": tags or ["musical_note"],
     }
     if click:
         payload["click"] = click
@@ -214,13 +214,16 @@ def save_state(path, state):
 # Ana akış
 # --------------------------------------------------------------------------- #
 
-def check_playlist(sp, pid, state, me_id, skip_own, notify):
+def check_playlist(sp, pid, state, me_id, skip_own, notify, notify_removals=True):
     meta = sp.playlist_meta(pid)
     name = meta.get("name") or pid
     snapshot = meta.get("snapshot_id")
     prev = state.get(pid)
 
-    if prev and prev.get("snapshot_id") == snapshot:
+    # Eski sürümden kalan durumda şarkı bilgileri ("info") yok; bir kez tam okuyup ekle.
+    needs_info = bool(prev) and "info" not in prev
+
+    if prev and prev.get("snapshot_id") == snapshot and not needs_info:
         print(f"[{name}] değişiklik yok.")
         return False
 
@@ -232,16 +235,43 @@ def check_playlist(sp, pid, state, me_id, skip_own, notify):
               "modunda yalnızca sahibi ya da ortak çalışanı olduğun listelerin içeriğini veriyor.")
 
     current_keys = [i["key"] for i in items]
+    current_info = {i["key"]: {"name": i["name"], "artists": i["artists"], "url": i["url"]}
+                    for i in items}
+
+    def save():
+        state[pid] = {"name": name, "snapshot_id": snapshot,
+                      "seen": current_keys, "info": current_info}
 
     if prev is None:
         # İlk çalıştırma: mevcut şarkılar için bildirim gönderme, sadece kaydet.
         print(f"[{name}] ilk kez izleniyor, {len(items)} şarkı kaydedildi (bildirim yok).")
-        state[pid] = {"name": name, "snapshot_id": snapshot, "seen": current_keys}
+        save()
         return True
 
     seen = set(prev.get("seen", []))
     new_items = [i for i in items if i["key"] not in seen]
     new_items.sort(key=lambda i: i.get("added_at") or "")
+
+    # Çıkarılan şarkılar
+    current_set = set(current_keys)
+    prev_info = prev.get("info") or {}
+    removed = [k for k in prev.get("seen", []) if k not in current_set]
+    removed_sent = 0
+    if notify_removals:
+        for k in removed:
+            info = prev_info.get(k)
+            if not info:
+                # Eski durumdan kalan, adı bilinmeyen şarkı: bildirim atlanır.
+                continue
+            notify(
+                title=f"{name}: {info['name']} çıkarıldı",
+                message=info.get("artists") or info["name"],
+                click=info.get("url"),
+                tags=["wastebasket"],
+            )
+            removed_sent += 1
+    if removed:
+        print(f"[{name}] {len(removed)} şarkı çıkarılmış, {removed_sent} bildirim gönderildi.")
 
     sent = 0
     for it in new_items:
@@ -260,7 +290,7 @@ def check_playlist(sp, pid, state, me_id, skip_own, notify):
         sent += 1
 
     print(f"[{name}] {len(new_items)} yeni öğe, {sent} bildirim gönderildi.")
-    state[pid] = {"name": name, "snapshot_id": snapshot, "seen": current_keys}
+    save()
     return True
 
 
@@ -273,6 +303,7 @@ def main():
     playlists = [parse_playlist_id(p) for p in env("PLAYLISTS", required=True).split(",") if p.strip()]
     skip_own = (env("SKIP_OWN_ADDS", "false") or "").lower() in ("1", "true", "evet", "yes")
     state_file = env("STATE_FILE", "state/seen.json") or "state/seen.json"
+    notify_removals = (env("NOTIFY_REMOVALS", "true") or "true").lower() not in ("0", "false", "hayir", "hayır", "no")
 
     token = get_access_token(client_id, client_secret, refresh_token)
     sp = Spotify(token)
@@ -287,7 +318,7 @@ def main():
 
     for pid in playlists:
         try:
-            changed |= check_playlist(sp, pid, state, me_id, skip_own, notify)
+            changed |= check_playlist(sp, pid, state, me_id, skip_own, notify, notify_removals)
         except Exception as e:
             errors += 1
             print(f"[{pid}] HATA: {e}")
