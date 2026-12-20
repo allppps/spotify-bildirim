@@ -318,6 +318,11 @@
     "name": "Sailor Song",
     "url": "https://open.spotify.com/track/2262bWmqomIaJXwCRHr13j"
    },
+   "spotify:track:29ZJLVI7TtIc0Qc2C8RwFA|2026-12-20T18:39:20Z": {
+    "artists": "Tom Odell",
+    "name": "When I Close My Eyes - From ARTE Sounds Like Art",
+    "url": "https://open.spotify.com/track/29ZJLVI7TtIc0Qc2C8RwFA"
+   },
    "spotify:track:2AhfH5OG1o12XEqGZUgEPT|2026-10-26T08:33:07Z": {
     "artists": "manifest",
     "name": "Daha İyi",
@@ -515,8 +520,9 @@
    "spotify:track:5UDv726vPnY2diGOkY1DkS|2026-11-14T20:53:46Z",
    "spotify:track:5V6mK1pEu22104f22m8KkX|2026-11-14T20:56:44Z",
    "spotify:track:7ne4VBA60CxGM75vw0EYad|2026-11-14T20:58:00Z",
-   "spotify:track:6hPPwiXH4Y4kmc121v9Fdg|2026-12-08T14:40:36Z"
+   "spotify:track:6hPPwiXH4Y4kmc121v9Fdg|2026-12-08T14:40:36Z",
+   "spotify:track:29ZJLVI7TtIc0Qc2C8RwFA|2026-12-20T18:39:20Z"
   ],
-  "snapshot_id": "AAABuSypuCASvnZWPsdK9IO2O4MISXz3"
+  "snapshot_id": "AAABukbW5Zh9cxE7L8ItYJGcyv6oVUvW"
  }
 }
