@@ -16,11 +16,6 @@
     "name": "KTS",
     "url": "https://open.spotify.com/track/0rFE7maWOD4JFeG1wukeiB"
    },
-   "spotify:track:18C6zrCifmpCBkuvAeOL4L|2025-08-17T18:40:16Z": {
-    "artists": "Hepsi",
-    "name": "Yalan",
-    "url": "https://open.spotify.com/track/18C6zrCifmpCBkuvAeOL4L"
-   },
    "spotify:track:1LJ8ODaoio5lJMgtXzALMw|2026-05-27T20:12:40Z": {
     "artists": "manifest",
     "name": "Amateur",
@@ -205,7 +200,6 @@
    "spotify:track:1bV9ZIvvlsv68FFX5pBNk7|2025-08-02T10:19:06Z",
    "spotify:track:4EsRpVBBKiqOZ67DJj0QHF|2025-08-02T16:07:07Z",
    "spotify:track:0rFE7maWOD4JFeG1wukeiB|2025-08-17T18:33:49Z",
-   "spotify:track:18C6zrCifmpCBkuvAeOL4L|2025-08-17T18:40:16Z",
    "spotify:track:6FGbxOWr2PhOHd6N06nafP|2025-08-21T08:36:18Z",
    "spotify:track:4j2rg6pHWZJVpJy1AwRpdl|2025-08-21T08:38:23Z",
    "spotify:track:7DdaOC7YluLkwzSrpkPfA5|2025-09-06T10:25:15Z",
@@ -233,7 +227,7 @@
    "spotify:track:3KTliAku3po0jQOJMf4kXw|2026-11-24T19:58:10Z",
    "spotify:track:5EgYGQru1klgSDITnrrVgu|2026-11-28T06:22:45Z"
   ],
-  "snapshot_id": "AAABiMY5vjGcS7S63EDyxyz1l/ExqyeX"
+  "snapshot_id": "AAABiR/ZPIi+u2bbSuic5uF4UcWQkEtz"
  },
  "5FalGTdO62RdZ8qQrSGOF2": {
   "info": {
