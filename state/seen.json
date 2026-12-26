@@ -391,6 +391,11 @@
     "name": "Everything Works Out in the End",
     "url": "https://open.spotify.com/track/45IFvFqHG8oiEK1fAYdNw1"
    },
+   "spotify:track:4Daa7Sbczs00NOhYi7qlzP|2026-12-26T15:35:43Z": {
+    "artists": "Redd",
+    "name": "Aşk, Virüs",
+    "url": "https://open.spotify.com/track/4Daa7Sbczs00NOhYi7qlzP"
+   },
    "spotify:track:4OSBTYWVwsQhGLF9NHvIbR|2026-06-04T15:27:25Z": {
     "artists": "Adele",
     "name": "Rolling in the Deep",
@@ -533,8 +538,9 @@
    "spotify:track:7kCLz9JJWhYXmwoItU8a4L|2026-12-24T08:29:56Z",
    "spotify:track:0GNI8K3VATWBABQFAzBAYe|2026-12-24T08:31:27Z",
    "spotify:track:3e0XM5ARlFVbWLfdR7zZvp|2026-12-24T12:38:41Z",
-   "spotify:track:6weLOeP9ABoPj67QxRUa3X|2026-12-25T07:14:54Z"
+   "spotify:track:6weLOeP9ABoPj67QxRUa3X|2026-12-25T07:14:54Z",
+   "spotify:track:4Daa7Sbczs00NOhYi7qlzP|2026-12-26T15:35:43Z"
   ],
-  "snapshot_id": "AAABwqGmLVZQLIle2rbyNIWAR4wnD5Wj"
+  "snapshot_id": "AAABw3Q4dMDsswYN6ZbnpFOsxDt0/syt"
  }
 }
